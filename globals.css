@@ -1,5 +1,5 @@
 /*
- * Acme Design System · v1.2 · globals.css
+ * Acme Design System · v1.3 · globals.css
  * Tailwind CSS v4 + shadcn/ui. Source of truth: Figma "Acme Design System".
  * Every CSS variable here matches a Figma variable 1:1 by name (see "code syntax" on each variable).
  * Values: this file wins. Figma may lag behind (DESIGN.md §11 lists known drift).
@@ -61,6 +61,7 @@
 
   --shadow: rgb(0 0 0 / 0.05);
   --shadow-popover: rgb(0 0 0 / 0.08);
+  --overlay: rgb(0 0 0 / 0.5);        /* scrim behind sheets and dialogs (DESIGN.md §12) */
 }
 
 /* ------------------------------------------------------------------ */
@@ -106,6 +107,7 @@
 
   --shadow: transparent;              /* no card shadows in dark, borders do the work */
   --shadow-popover: rgb(0 0 0 / 0.5);
+  --overlay: rgb(0 0 0 / 0.7);        /* heavier: the page behind is already near-black */
 }
 
 /* ------------------------------------------------------------------ */
@@ -147,6 +149,7 @@
   --color-warning-subtle: var(--warning-subtle);
   --color-grid-line: var(--grid-line);
   --color-code-background: var(--code-background);
+  --color-overlay: var(--overlay);
 
   /* Radius (Figma: Radius collection) */
   --radius-sm: calc(var(--radius) - 4px);  /*  8px · inputs */
@@ -171,6 +174,9 @@
   --spacing-gutter: 1.5rem;         /* 24px */
   --container-site: 75rem;          /* 1200px */
 
+  /* Motion · utility: ease-sheet. Only for a sheet sliding in (DESIGN.md §6, §12). */
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+
   /* Type scale (Figma text styles). Body sizes use Tailwind defaults:
      Body/LG = text-lg, Body/MD = text-base, Body/SM = text-sm, Body/XS = text-xs */
   --text-display-xl: 4rem;          --text-display-xl--line-height: 4.25rem;  --text-display-xl--letter-spacing: -0.03em;  --text-display-xl--font-weight: 500;
@@ -192,6 +198,16 @@
     linear-gradient(var(--grid-line) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 48px 48px;
+}
+
+/* Safe area (home indicator; needs viewport-fit=cover). DESIGN.md §12. */
+@utility pb-safe {
+  /* docked bottom bars: exactly the inset, nothing where there is none */
+  padding-bottom: env(safe-area-inset-bottom);
+}
+@utility pb-safe-4 {
+  /* sheet footers: the inset, but never less than pb-4 */
+  padding-bottom: max(env(safe-area-inset-bottom), 1rem);
 }
 
 @layer base {
