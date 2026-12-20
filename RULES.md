@@ -26,6 +26,7 @@ its site-specific decisions.
         text: ['display-xl', 'display-lg', 'h1', 'h2', 'h3', 'h4', 'label-sm', 'code', 'code-sm', 'eyebrow'],
         spacing: ['section', 'section-mobile', 'gutter'],
         container: ['site'],
+        ease: ['sheet'],
       },
     },
   })
@@ -33,6 +34,16 @@ its site-specific decisions.
 - **Figma is a reference, not the source of values.** Use the Figma MCP only for a specific node
   from the table in DESIGN.md §11, one node at a time. If Figma and `globals.css` disagree, the code
   wins (known drift is listed in §11).
+- **App UI (DESIGN.md §12):** before building a list, timeline, sheet, dialog, stat tile, tab bar,
+  chip or table, find its pattern in §12 and use that recipe. If none fits, stop and ask instead of
+  inventing one; what is not specified yet is listed at the end of §12.
+- **A row is one tap target.** The whole row is the button or link. Edit, duplicate and delete live
+  in the sheet it opens, not as icon buttons in the row.
+- **Sheets:** the submit goes in the sticky footer (`pb-safe-4`), never at the end of the scrolling
+  body. Guard unsaved input before closing. No sheet on top of a sheet, no toast over an open sheet.
+- **Never color alone.** `success` / `destructive` always come with a sign or a word, and only for
+  the sign of money, errors and over budget. Domain statuses use neutral or outline badges.
+- **Motion:** `ease-sheet` and the slide are for the Sheet only. `bg-overlay` is for scrims only.
 - **Feedback:** toasts only via the shared `<Toaster />` (DESIGN.md §7 › Feedback); never build a
   second toast/notification system. Form errors stay inline on the field.
 - **Before every PR:** run through the Do/Don't table in DESIGN.md §10.
