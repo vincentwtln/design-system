@@ -16,7 +16,7 @@ coding agents follow.
 Requires Tailwind CSS v4.1 or newer and `tw-animate-css` (peer dependencies).
 
 ```sh
-npm i github:vincentwtln/design-system#v1.3.0 tw-animate-css
+npm i github:vincentwtln/design-system#v1.4.0 tw-animate-css
 ```
 
 Stylesheet:
@@ -41,7 +41,7 @@ UI work. Keep the project-specific mapping and decisions in the project's own fi
 ## Changing the design system
 
 Edit here, run `npm run check` (contrast must pass), add an entry to `CHANGELOG.md`, bump `version`
-in `package.json`, tag (`git tag v1.3.0 && git push --tags`), then update the `#tag` in each project. Projects never edit their copy in `node_modules`.
+in `package.json`, tag (`git tag v1.4.0 && git push --tags`), then update the `#tag` in each project. Projects never edit their copy in `node_modules`.
 
 Figma: https://www.figma.com/design/bT57WjgcDOi6f3tm9RcY9Q (reference; when it disagrees with
 `globals.css`, the code wins, see DESIGN.md §11).

@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.4.0 · 2026-12-20
+
+Four gaps in DESIGN.md §12 that showed up when the first app adopted it. No token changes.
+
+- **New: Switch** (§12 › Form additions; *spec, Figma pending*): an on/off setting that takes effect at once. The whole List row is the `<label>`, the control is a native checkbox with `role="switch"`. The theme toggle may show a sun / moon icon instead.
+- **Chip as a link** (§12 › Chip): allowed for one case, the way back to the default view ("This month" beside the Period stepper). An `<a>` without `aria-pressed`.
+- **Segmented control:** three full-width segments on a phone use `px-2 whitespace-nowrap`, so their labels fit at 360px.
+- **Summary block:** the secondary cells are `px-2` below `sm` (a six-digit amount fits a third of 360px) and keep their figures on one line when a label wraps.
+- **Figma:** the centered Sheet from `sm` is drawn (*Sheet (centered)*, node ID in §11), so *Sheet and Alert dialog* is no longer marked as pending.
+- Upgrading from v1.3.0 needs no code changes. Summary blocks and three-part segmented controls can take over the changed class strings.
+
 ## v1.3.0 · 2026-12-20
 
 - **New: App UI patterns** (DESIGN.md §12, in Figma as section *App* on the *Components* page; only the centered Sheet from `sm` is still *spec, Figma pending*): principles for product UI and an app type mapping; App header, Tab bar, Rail; Page header; Stat tile, Summary block; List, List row, Group header; Timeline; Sheet, Alert dialog; Segmented control, Period stepper, Chip; Amount input, Select, Inline form status; Meter; Empty state, Skeleton; Data table; rules for money and status color and for buttons in apps. §1–§11 keep their numbers.
