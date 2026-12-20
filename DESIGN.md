@@ -350,6 +350,7 @@ Recommended order: Announcement Bar → Navbar → Hero → Logo Wall → Featur
 | Timeline | [17:629](https://www.figma.com/design/bT57WjgcDOi6f3tm9RcY9Q?node-id=17-629) |
 | Day header (Timeline) | [17:507](https://www.figma.com/design/bT57WjgcDOi6f3tm9RcY9Q?node-id=17-507) |
 | Sheet (bottom sheet) | [17:652](https://www.figma.com/design/bT57WjgcDOi6f3tm9RcY9Q?node-id=17-652) |
+| Sheet (centered) | [18:900](https://www.figma.com/design/bT57WjgcDOi6f3tm9RcY9Q?node-id=18-900) |
 | Alert dialog | [17:699](https://www.figma.com/design/bT57WjgcDOi6f3tm9RcY9Q?node-id=17-699) |
 | Segmented control | [17:772](https://www.figma.com/design/bT57WjgcDOi6f3tm9RcY9Q?node-id=17-772) |
 | Segment | [17:765](https://www.figma.com/design/bT57WjgcDOi6f3tm9RcY9Q?node-id=17-765) |
@@ -364,9 +365,9 @@ Recommended order: Announcement Bar → Navbar → Hero → Logo Wall → Featur
 | Skeleton / Rows | [17:963](https://www.figma.com/design/bT57WjgcDOi6f3tm9RcY9Q?node-id=17-963) |
 | Data table | [17:1166](https://www.figma.com/design/bT57WjgcDOi6f3tm9RcY9Q?node-id=17-1166) |
 
-The components of §12 (App UI patterns) live in the section *App* on the *Components* page, with two composed 360px examples at its top. The Sheet exists as the bottom sheet (below `sm`) only; its centered form from `sm` is not drawn yet, so that group keeps its *(spec, Figma pending)* marker. The lucide icons the app components use sit in the same section (*Icons (app)*). The caption role of §12 is the text style *Label/XS* (Inter 500, 12/16).
+The components of §12 (App UI patterns) live in the section *App* on the *Components* page, with two composed 360px examples at its top. The Sheet is two components: the bottom sheet (below `sm`) and *Sheet (centered)* (from `sm`, size `md`). The Switch is not drawn yet. The lucide icons the app components use sit in the same section (*Icons (app)*). The caption role of §12 is the text style *Label/XS* (Inter 500, 12/16).
 
-**Known drift:** none as of v1.3.0. The WCAG fixes of v1.1.0 and `overlay` are in the Figma variables now. Three grays have no Tailwind step, so they are their own primitives in Figma: `neutral/450` (#8A8A8A, light `input`), `neutral/550` (#6B6B6B, light `muted-foreground`) and `neutral/575` (#666666, dark `input`). `tabular-nums` is not set in Figma (amounts there use proportional figures).
+**Known drift:** none as of v1.4.0. The WCAG fixes of v1.1.0 and `overlay` are in the Figma variables now. Three grays have no Tailwind step, so they are their own primitives in Figma: `neutral/450` (#8A8A8A, light `input`), `neutral/550` (#6B6B6B, light `muted-foreground`) and `neutral/575` (#666666, dark `input`). `tabular-nums` is not set in Figma (amounts there use proportional figures).
 
 ---
 
@@ -432,7 +433,7 @@ Skeleton: `flex min-h-dvh flex-col md:flex-row`. Below `md`: App header, `<main 
 **Summary block** – The answer to the screen's main question, once per screen, above everything else. `rounded-lg border border-border bg-card p-4 shadow-xs sm:p-6`.
 - One hero figure: caption label, then `mt-1 flex items-baseline gap-2 text-h2 tabular-nums sm:text-h1` with the currency code as `text-h4 text-muted-foreground`.
 - Optional Meter with its value text, `mt-4`.
-- Up to three secondary figures in a `<dl>`: `mt-6 grid grid-cols-3 divide-x divide-border border-t border-border pt-4`, each cell `px-4 first:pl-0 last:pr-0` with a caption `<dt>` and `mt-1 text-sm font-medium tabular-nums` as `<dd>`.
+- Up to three secondary figures in a `<dl>`: `mt-6 grid grid-cols-3 divide-x divide-border border-t border-border pt-4`, each cell `flex flex-col justify-between px-2 first:pl-0 last:pr-0 sm:px-4` with a caption `<dt>` and `mt-1 text-sm font-medium tabular-nums` as `<dd>`. Below `sm` the narrow padding makes room for a six-digit amount in a third of 360px, and `justify-between` keeps the figures on one line when a label wraps.
 - Never two hero figures. A fourth secondary figure belongs in Stat tiles below.
 
 ### List
@@ -481,7 +482,7 @@ Skeleton: `flex min-h-dvh flex-col md:flex-row`. Below `md`: App header, `<main 
 - Loading: a Skeleton of two day headers with three rows each.
 - Screen readers: headings and lists as in the markup. A labelled `<section>`, an `<ol>` of days, per day an `<h3>` with a `<time datetime>` and a `<ul>` of rows. No `<div>` rows, no `role="row"`.
 
-### Sheet and Alert dialog *(spec, Figma pending)*
+### Sheet and Alert dialog
 
 **Sheet** – Every create, edit and detail view that does not need its own page. One native `<dialog>` opened with `showModal()` (focus trap, `Escape` and an inert page come for free), `aria-labelledby` its title. Scrim: `backdrop:bg-overlay`.
 - Below `sm`, a bottom sheet: full width, `flex-col rounded-t-xl border-t border-border bg-popover text-popover-foreground`, no shadow. It hugs its content up to the visible viewport minus `2.5rem`, so a strip of the page stays visible, and it sits on top of the on-screen keyboard.
@@ -570,8 +571,9 @@ html:has(dialog.sheet[open]) { overflow: hidden; }
 
 **Segmented control** – Two to four views of the same content. Container: `inline-flex gap-0.5 rounded-full border border-border bg-background p-0.5` (full width below `sm` if needed: `flex w-full`, segments `flex-1`).
 - Segment: `inline-flex h-8 items-center justify-center rounded-full px-3 text-label-sm font-medium text-muted-foreground transition-colors duration-150 ease-out hover:text-foreground pointer-coarse:h-10 pointer-coarse:px-4`. Selected: `bg-secondary text-foreground`. All segments keep `font-medium`, so widths do not jump.
+- Three segments across the full width of a phone: `px-2 whitespace-nowrap` instead of `px-3 pointer-coarse:px-4`. `flex-1` sets the width there, the padding is only the minimum around the label. The touch height (`pointer-coarse:h-10`) stays.
 - Semantics follow what it does. If the choice is in the URL: a `<nav aria-label>` of links, the selected one with `aria-current="page"`. If it switches state in place: `role="radiogroup"` with an `aria-label`, segments `role="radio"` with `aria-checked`, a roving `tabindex`, arrow keys move and select.
-- Two states of one thing (on/off) are a switch, not a segmented control.
+- Two states of one thing (on/off) are a Switch (see Form additions), not a segmented control.
 
 **Period stepper** – `<nav aria-label="Month" class="inline-flex items-center gap-1">`: previous, label, next.
 - Arrows: ghost icon buttons `inline-flex size-10 items-center justify-center rounded-full text-muted-foreground transition-colors duration-150 ease-out hover:bg-accent hover:text-foreground` with `ChevronLeft` / `ChevronRight`. The `aria-label` names the unit ("Previous month"). Links when the period is in the URL.
@@ -582,7 +584,8 @@ html:has(dialog.sheet[open]) { overflow: hidden; }
 - Selected: `border-foreground text-foreground`. The dark hairline is the cue, as on the highlighted Pricing Card. No fill, no blue.
 - Row: `flex flex-wrap gap-2`, at most five chips, labels of one or two words, optional leading icon `size-4`.
 - Semantics: a `<button type="button">` with `aria-pressed` that reflects whether the field currently holds that value. A single-choice filter set uses the radio semantics of the Segmented control.
-- A Chip is not a Badge (status, not interactive) and not navigation.
+- **As a link**, for one case only: the way back to the default view when the state is in the URL ("This month" beside the Period stepper). An `<a>` with the unselected recipe, without `aria-pressed` and never selected: it is not rendered while the default view is showing.
+- A Chip is not a Badge (status, not interactive) and, apart from that link, not navigation.
 
 ### Form additions
 
@@ -595,6 +598,11 @@ html:has(dialog.sheet[open]) { overflow: hidden; }
 - The decimal keypad has no operators. If expressions are supported, put a ghost icon button `Plus` (`aria-label="Add another amount"`) at the end of the field row that appends `+`.
 
 **Select** – The native `<select>` with the Input recipe (§7) plus `appearance-none pr-9`, in a `relative` wrapper with a trailing `ChevronDown`: `pointer-events-none absolute inset-y-0 right-3 my-auto size-4 text-muted-foreground`, `aria-hidden`. Always the chevron: without it a select looks like a text field. Up to four options are better as a Segmented control or Chips.
+
+**Switch** *(spec, Figma pending)* – One setting that is on or off and takes effect at once, without a submit. A yes/no value that a form saves later is a checkbox.
+- Row: in a List, the `<li>` holds one `<label>`, so the whole row is the tap target: `flex min-h-14 cursor-pointer items-center gap-3 px-4 py-2 text-sm font-medium transition-colors duration-150 ease-out hover:bg-accent`. The text (`min-w-0 flex-1`) names the setting, not the action, and stays the same in both states ("Dark mode", not "Turn on dark mode").
+- Control, trailing: `<input type="checkbox" role="switch">` with `relative h-6 w-10 shrink-0 cursor-pointer appearance-none rounded-full bg-input transition-colors duration-150 ease-out before:absolute before:top-0.5 before:left-0.5 before:size-5 before:rounded-full before:bg-background checked:bg-primary checked:before:left-4.5` plus the focus ring of §6 and `disabled:pointer-events-none disabled:opacity-50`. The position of the thumb carries the state, so no "On"/"Off" text and no blue or green. The thumb changes sides without sliding (§6: no transform).
+- Theme toggle: the one switch that may show its state as an icon instead (sun / moon), because the whole page shows it too. A `<button type="button" aria-pressed>` with `aria-label="Dark mode"`, in the row's leading icon box (`size-9 rounded-md border border-border bg-background`), inside the same `<label>` row. In the Rail it stands alone as a ghost icon button.
 
 **Inline form status** – The result of a submit, shown where the user is looking: beside the submit button on a page, directly above it in a Sheet footer.
 - Pending: the button is disabled, carries `aria-busy="true"` and a label in progress ("Saving…"). No spinner.
@@ -658,4 +666,4 @@ The variants are those of §7 › Button. This is when to use which in product U
 
 ### Not yet specified
 
-Mini charts and sparklines, popover, combobox and calendar internals, checkbox, switch, swipe actions on rows, and the top safe area under a translucent status bar. If a screen needs one of these, keep the project's existing implementation on the documented tokens and ask before adding a new pattern (RULES.md).
+Mini charts and sparklines, popover, combobox and calendar internals, checkbox, swipe actions on rows, and the top safe area under a translucent status bar. If a screen needs one of these, keep the project's existing implementation on the documented tokens and ask before adding a new pattern (RULES.md).
