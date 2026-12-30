@@ -1,0 +1,33 @@
+# Software factory: tells the owner when something waits for them. This repo has no merge gate: every
+# change bumps the version in package.json and waits for the owner anyway. The steps are written out
+# here because a public repo cannot use the actions of the private factory repo.
+name: factory
+
+on:
+  issues:
+    types: [labeled]
+  pull_request_target: # runs the workflow from main and never checks out the pull request's code
+    types: [labeled]
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  factory-notify:
+    if: contains(fromJSON('["factory:needs-info", "factory:needs-human", "factory:auto"]'), github.event.label.name)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: repos/${{ github.repository }}/issues/${{ github.event.issue.number || github.event.pull_request.number }}
+          LABEL: ${{ github.event.label.name }}
+        run: |
+          if [ "$LABEL" = factory:auto ]; then # passed the review, but nothing merges on its own here
+            gh api -X POST "$ISSUE/labels" -f 'labels[]=factory:needs-human' >/dev/null
+            gh api -X DELETE "$ISSUE/labels/factory:auto" >/dev/null
+          fi
+          if [ "$LABEL" = factory:needs-info ]; then text="the factory has a question, see above. Answer here as a comment."
+          else text="this pull request waits for your decision: merge it, close it, or hand it back with a comment that starts with /factory."; fi
+          gh api -X POST "$ISSUE/comments" -f body="@$GITHUB_REPOSITORY_OWNER $text" >/dev/null
